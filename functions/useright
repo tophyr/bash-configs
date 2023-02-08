@@ -1,0 +1,3 @@
+function useright {
+  export ANDROID_SERIAL=230YV26D0J00GW
+}

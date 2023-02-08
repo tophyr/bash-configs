@@ -1,0 +1,5 @@
+#!/bin/bash
+
+_path=/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH:~/fbsource/fbandroid/scripts:~/fbsource/fbandroid/scripts/fbsystrace
+
+echo $_path

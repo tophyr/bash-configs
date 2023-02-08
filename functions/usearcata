@@ -1,0 +1,3 @@
+function usearcata {
+	export ANDROID_SERIAL=230YC56D0R002V
+}

@@ -1,0 +1,3 @@
+function useleft {
+  export ANDROID_SERIAL=230YT26D0K0086
+}
