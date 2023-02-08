@@ -1,0 +1,61 @@
+#!/bin/bash
+require_var $HOME
+
+if [ ! -f "$HOME/.inputrc" ]; then
+  cat >"$HOME/.inputrc" <<EOF
+# ----- Editing mode -----
+set editing-mode emacs
+set keymap emacs
+
+# ----- History behavior -----
+set history-size 10000
+set history-preserve-point on
+set history-ignore-duplicates on
+set history-ignore-space on
+
+# Incremental history search (like bash + Ctrl-R, but smarter)
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+
+# ----- Completion behavior -----
+set completion-ignore-case on
+set show-all-if-ambiguous on
+set completion-map-case on
+set menu-complete-display-prefix on
+
+# Tab cycles through matches
+TAB: menu-complete
+"\e[Z": menu-complete-backward   # Shift-Tab
+
+# ----- Word movement -----
+"\e[1;5C": forward-word          # Ctrl-Right
+"\e[1;5D": backward-word         # Ctrl-Left
+"\e[3;5~": kill-word             # Ctrl-Delete
+"\e[3~": delete-char             # Delete
+
+# ----- Line editing -----
+"\C-a": beginning-of-line
+"\C-e": end-of-line
+"\C-k": kill-line
+"\C-u": unix-line-discard
+"\C-w": backward-kill-word
+
+# ----- Clipboard-friendly -----
+set enable-bracketed-paste on
+
+# ----- Visual / UX -----
+set bell-style none
+set colored-stats on
+set visible-stats on
+set mark-symlinked-directories on
+
+# ----- Meta -----
+set meta-flag on
+set input-meta on
+set output-meta on
+set convert-meta off
+EOF
+
+fi
+
+echo "$HOME/.inputrc"
